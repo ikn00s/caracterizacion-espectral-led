@@ -12,7 +12,6 @@ El repositorio incluye los espectros medidos (archivos `.spf2` de ThorSpectra), 
 |---|---|---|
 | Presentación (14 diapositivas) | [Presentacion_Caracterizacion_LED_ES.pdf](docs/Presentacion_Caracterizacion_LED_ES.pdf) | [Presentation_LED_Characterisation_EN.pdf](docs/Presentation_LED_Characterisation_EN.pdf) |
 | Memoria (3 páginas) | [Memoria_Caracterizacion_LED_ES.pdf](docs/Memoria_Caracterizacion_LED_ES.pdf) | [Report_LED_Characterisation_EN.pdf](docs/Report_LED_Characterisation_EN.pdf) |
-| Hoja de banco usada en las medidas | [Hoja_de_banco_ES.pdf](docs/Hoja_de_banco_ES.pdf) | — |
 | Vídeo de la medida (88 s, rótulos en castellano) | [Caracterizacion_espectral_LED_Sanchis.mp4](video/Caracterizacion_espectral_LED_Sanchis.mp4) | — |
 
 ## Estructura
@@ -25,7 +24,7 @@ analysis/    procesado_medidas_reales.ipynb                 Notebook de procesad
              traduccion_figuras.py                          Versión inglesa de las figuras (FIG_LANG=en)
 results/     resultados_medidas.csv                         Métricas de cada LED y corriente
 figures/     *.png (castellano), *_en.png (inglés), fotogramas del vídeo
-docs/        Presentación, memoria y hoja de banco en PDF
+docs/        Presentación y memoria en PDF
 video/       Vídeo editado de la medida
 ```
 

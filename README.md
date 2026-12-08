@@ -12,7 +12,6 @@ The repository includes the measured spectra (ThorSpectra `.spf2` files), the pr
 |---|---|---|
 | Presentation (14 slides) | [Presentacion_Caracterizacion_LED_ES.pdf](docs/Presentacion_Caracterizacion_LED_ES.pdf) | [Presentation_LED_Characterisation_EN.pdf](docs/Presentation_LED_Characterisation_EN.pdf) |
 | Report (3 pages) | [Memoria_Caracterizacion_LED_ES.pdf](docs/Memoria_Caracterizacion_LED_ES.pdf) | [Report_LED_Characterisation_EN.pdf](docs/Report_LED_Characterisation_EN.pdf) |
-| Bench sheet used for the measurements | [Hoja_de_banco_ES.pdf](docs/Hoja_de_banco_ES.pdf) | — |
 | Video of the measurement (88 s, Spanish captions) | [Caracterizacion_espectral_LED_Sanchis.mp4](video/Caracterizacion_espectral_LED_Sanchis.mp4) | — |
 
 ## Structure
@@ -25,7 +24,7 @@ analysis/    procesado_medidas_reales.ipynb                 Processing notebook 
              traduccion_figuras.py                          English versions of the figures (FIG_LANG=en)
 results/     resultados_medidas.csv                         Metrics for every LED and current
 figures/     *.png (Spanish), *_en.png (English), video frames
-docs/        PDF presentation, report and bench sheet
+docs/        PDF presentation and report
 video/       Edited video of the measurement
 ```
 
