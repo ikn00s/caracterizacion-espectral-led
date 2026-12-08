@@ -5,6 +5,15 @@ import matplotlib.text as mtext
 
 LANG = os.environ.get("FIG_LANG", "es")
 ES_EN = [
+    ("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar)", "Spectra measured at the four currents (raw − DARK, not normalised)"),
+    ("Señal / tiempo de integración\n(fracción de escala por s)", "Signal / integration time\n(fraction of full scale per s)"),
+    (" · rojo y amarillo 100 ms, verde 400 ms", " · red and yellow 100 ms, green 400 ms"),
+    ("Luz / corriente (rel. a 2 mA)", "Light / current (rel. to 2 mA)"),
+    ("Eficiencia relativa", "Relative efficiency"),
+    ("Relativo al máximo", "Relative to maximum"),
+    ("Radiométrica (∫S dλ)", "Radiometric (∫S dλ)"), ("Ponderada con V(λ) (∫S·V dλ)", "V(λ)-weighted (∫S·V dλ)"),
+    ("A ≈ 20 mA: el rojo emite más energía, pero el amarillo se ve más", "At ≈ 20 mA: the red emits more energy, but the yellow looks brighter"),
+    (": comparación entre LED orientativa", ": comparison between LEDs is indicative"),
     ("Firma espectral de los tres LED a ≈ 9 mA (R = 330 Ω)", "Spectral signature of the three LEDs at ≈ 9 mA (R = 330 Ω)"),
     ("LED rojo: al subir la corriente el pico se desplaza al rojo y se ensancha", "Red LED: as the current rises the peak red-shifts and broadens"),
     ("Eficiencia relativa: sube a baja corriente y cae al calentarse la unión", "Relative efficiency: rises at low current, drops as the junction heats up"),

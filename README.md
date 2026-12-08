@@ -2,7 +2,7 @@
 
 🇪🇸 [Versión en castellano](README.es.md)
 
-How an LED is characterised (radiometry, photometry, colour spaces, integrating sphere, goniophotometer) and a **practical example with home equipment**: three 5 mm LEDs (red, yellow and green) without datasheets, measured with a **Thorlabs CCS200** spectrometer and a **CCSB1 cosine corrector**, from the raw spectrum to the material, the CIE 1931 colour coordinates and their drift with current.
+How an LED is characterised (radiometry, photometry, colour spaces, integrating sphere, goniophotometer) and a **practical example with the available instrumentation**: three 5 mm LEDs (red, yellow and green) without datasheets, measured with a **Thorlabs CCS200** spectrometer and a **CCSB1 cosine corrector**, from the raw spectrum to the material, the CIE 1931 colour coordinates and their drift with current.
 
 The repository includes the measured spectra (ThorSpectra `.spf2` files), the processing notebook, the figures, the video of the measurement and the presentation and report (in Spanish and English).
 
@@ -20,7 +20,7 @@ The repository includes the measured spectra (ThorSpectra `.spf2` files), the pr
 data/spf2/   {R,Y,G}{1k5,680,330,150}_{dark,raw,md}.spf2   ThorSpectra spectra (md = raw − DARK)
 analysis/    procesado_medidas_reales.ipynb                 Processing notebook (reading, quality check, metrics, figures)
              led_spectral.py                                Spectral and colorimetric metrics (λp, FWHM, x, y, λd, purity)
-             figuras_medidas.py, figuras_v2.py              Figure and results-table scripts
+             figuras_medidas.py, figuras_v2.py, figuras_v2b.py   Figure and results-table scripts
              traduccion_figuras.py                          English versions of the figures (FIG_LANG=en)
 results/     resultados_medidas.csv                         Metrics for every LED and current
 figures/     *.png (Spanish), *_en.png (English), video frames
@@ -58,13 +58,20 @@ The `.spf2` format is read directly: 3648 wavelengths (float32, offset 6132 byte
 
 - **Material:** narrow spectra and Vf < 2 V → the three LEDs are AlGaInP. The green (572 nm) is not a traffic-signal green (≈ 505 nm).
 - **Current and colour:** the red shifts its peak the most (4.7 nm) but barely changes colour, while the yellow and green move about ten times more in (x, y): a consequence of the non-uniformity of the CIE 1931 space.
-- **Efficiency:** it rises at low current and drops as the junction heats up, more for the yellow and green than for the red.
+- **Current:** from 2 to 20 mA the integrated signal grows 8–12 times, the peak red-shifts 2.3–4.7 nm and the FWHM grows; if the whole shift were thermal, the junction would heat up by about 15–45 K.
+- **Efficiency:** it rises at low current and drops as the junction heats up, more for the yellow (−24 %) and green (−22 %) than for the red.
+- **Photometry:** at 20 mA the red emits almost twice the energy of the yellow, but weighted with V(λ) the yellow gives the most useful light (indicative, no spectral correction).
 
 All metrics are in [results/resultados_medidas.csv](results/resultados_medidas.csv).
 
 ## Limitations
 
 Without an integrating sphere or standard there are no absolute values (lm, cd); without spectral calibration the spectra are not corrected (the CCS200 factory amplitude correction is not valid with the CCSB1); DC operation heats the junction. Intensities can only be compared within each LED's series.
+
+## Versions
+
+- **v2** (`main` and branch [`v2`](../../tree/v2)): unnormalised spectra at the four currents, drift with current (peak, FWHM, efficiency, junction temperature estimate) and radiometric versus photometric comparison.
+- **v1** (branch [`v1`](../../tree/v1)): first version.
 
 ## Context
 
