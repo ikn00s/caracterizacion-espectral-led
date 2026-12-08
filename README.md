@@ -71,6 +71,8 @@ Without an integrating sphere or standard there are no absolute values (lm, cd);
 
 Coursework for the Electronic and Photonic Devices course (68461) of the Multinational Master's Degree in Microelectronics at the Universitat de València (academic year 2026/27). It is part I of the joint project *LED signalling*; part II, *From the datasheet to the traffic light*, is by Vicent. The LEDs, the spectrometer and the rest of the equipment are the author's own, and the measurements were taken on 8 December 2026.
 
+<sub>An AI assistant was used to review the documentation and for the layout. For me it is an exoskeleton for the brain: it lets me go further and faster, but the measurements, the analysis and the decisions are my own.</sub>
+
 ## License
 
 - **Code** (Python scripts and notebook): [Apache 2.0](LICENSE). Keep the [NOTICE](NOTICE) file in any redistribution.

@@ -69,6 +69,8 @@ Sin esfera integradora ni patrón no hay valores absolutos (lm, cd); sin calibra
 
 Trabajo de la asignatura Dispositivos Electrónicos y Fotónicos (68461) del Máster Multinacional en Microelectrónica de la Universitat de València (curso 2026/27). Es la parte I del trabajo conjunto *Señalización LED*; la parte II, *Del datasheet al semáforo*, es de Vicent. Los LED, el espectrómetro y el resto del material son del autor, y las medidas se hicieron el 8 de diciembre de 2026.
 
+<sub>Se ha usado un asistente de IA para revisar la documentación y para la maquetación. Para mí es un exoesqueleto para el cerebro: me permite llegar más lejos y más rápido, pero las medidas, el análisis y las decisiones son míos.</sub>
+
 ## Licencia
 
 - **Código** (scripts de Python y notebook): [Apache 2.0](LICENSE). Conserva el archivo [NOTICE](NOTICE) en cualquier redistribución.
