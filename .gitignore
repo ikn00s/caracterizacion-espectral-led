@@ -1,0 +1,12 @@
+# Office sources are not published (only PDFs in docs/)
+*.pptx
+*.docx
+*.doc
+~$*
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+# OS / editor
+.DS_Store
+*~
+*.swp

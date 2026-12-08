@@ -1,0 +1,16 @@
+Spectral and colorimetric characterisation of LEDs
+Copyright 2026 Javier Sanchis Muñoz <javio@javio.org>
+https://github.com/ikn00s/caracterizacion-espectral-led
+
+This product includes source code (Python scripts and Jupyter notebook)
+licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+The documentation (docs/), figures (figures/), measured data (data/),
+results (results/) and video (video/) are licensed under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0). See LICENSE-docs.
+
+If you use or redistribute this work, please keep this NOTICE file and cite
+the author as described in CITATION.cff.
+
+Thorlabs, CCS200, CCSB1 and ThorSpectra are trademarks of Thorlabs, Inc.
+No Thorlabs software or documentation is included in this repository.

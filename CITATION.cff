@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Spectral and colorimetric characterisation of LEDs (Thorlabs CCS200, CIE 1931)"
+type: dataset
+authors:
+  - family-names: "Sanchis Muñoz"
+    given-names: "Javier"
+    email: "javio@javio.org"
+repository-code: "https://github.com/ikn00s/caracterizacion-espectral-led"
+url: "https://github.com/ikn00s/caracterizacion-espectral-led"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-08"
+keywords:
+  - LED
+  - spectroscopy
+  - colorimetry
+  - CIE 1931
+  - photometry
+  - AlGaInP
+  - Thorlabs CCS200
