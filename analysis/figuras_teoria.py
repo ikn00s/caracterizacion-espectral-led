@@ -137,9 +137,4 @@ b.set_title("Goniofotómetro → intensidad (cd) por dirección", fontsize=10.5,
 fig.text(0.01, 0.01, "Esquemas ilustrativos, no a escala. Referencias: CIE 127:2007, CIE S 025, IES LM-79.", fontsize=7, color=MUTED)
 fig.tight_layout(rect=(0, 0.04, 1, 1)); guardar(fig, FIG / "fig_f3_laboratorio.png", facecolor="white"); plt.close(fig)
 
-# 5) Fotogramas del vídeo ---------------------------------------------------------
-FOTOGRAMAS = ((5, "montaje_general"), (16, "montaje_detalle"), (50, "pantalla_bruto"), (60, "pantalla_dark"), (78.5, "pantalla_resta"))
-for t, nom in (FOTOGRAMAS if VIDEO.exists() and LANG == "es" else ()):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(VIDEO), "-frames:v", "1",
-                    "-vf", "scale=1280:-1", "-q:v", "3", str(FIG / f"foto_{nom}.jpg")], check=True)
 print("ok")

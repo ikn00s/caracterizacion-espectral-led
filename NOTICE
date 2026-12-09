@@ -9,8 +9,11 @@ The documentation (docs/), figures (figures/), measured data (data/),
 results (results/) and video (video/) are licensed under the Creative
 Commons Attribution 4.0 International licence (CC BY 4.0). See LICENSE-docs.
 
+Exception: figures/foto_esfera_integradora_commons.png is by Electro Optical
+Industries, CC BY-SA 3.0, via Wikimedia Commons.
+
 If you use or redistribute this work, please keep this NOTICE file and cite
 the author as described in CITATION.cff.
 
-Thorlabs, CCS200, CCSB1 and ThorSpectra are trademarks of Thorlabs, Inc.
+Thorlabs, CCS200/M, CCSB1 and ThorSpectra are trademarks of Thorlabs, Inc.
 No Thorlabs software or documentation is included in this repository.

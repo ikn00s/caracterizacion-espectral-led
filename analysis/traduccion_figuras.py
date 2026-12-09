@@ -5,14 +5,14 @@ import matplotlib.text as mtext
 
 LANG = os.environ.get("FIG_LANG", "es")
 ES_EN = [
-    ("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar; ○ = λp)", "Spectra measured at the four currents (raw − DARK, not normalised; ○ = λp)"),
+    ("Espectro de cada LED alimentado a cuatro corrientes distintas, con el fondo (DARK) ya restado. Los círculos marcan el pico λp.", "Spectrum of each LED driven at four different currents, with the background (DARK) subtracted. Circles mark the peak λp."),
     ("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar)", "Spectra measured at the four currents (raw − DARK, not normalised)"),
     ("Señal / tiempo de integración\n(fracción de escala por s)", "Signal / integration time\n(fraction of full scale per s)"),
     (" · rojo y amarillo 100 ms, verde 400 ms", " · red and yellow 100 ms, green 400 ms"),
     ("Luz / corriente (rel. a 2 mA)", "Light / current (rel. to 2 mA)"),
     ("Eficiencia relativa", "Relative efficiency"),
     ("Relativo al máximo", "Relative to maximum"),
-    ("Radiométrica (∫S dλ)", "Radiometric (∫S dλ)"), ("Ponderada con V(λ) (∫S·V dλ)", "V(λ)-weighted (∫S·V dλ)"),
+    ("Energía emitida (∫S dλ)", "Emitted energy (∫S dλ)"), ("Luz que percibe el ojo (∫S·V dλ)", "Light seen by the eye (∫S·V dλ)"), ("Relativo al mayor de cada serie", "Relative to the largest in each series"),
     ("A ≈ 20 mA: el rojo emite más energía, pero el amarillo se ve más", "At ≈ 20 mA: the red emits more energy, but the yellow looks brighter"),
     (": comparación entre LED orientativa", ": comparison between LEDs is indicative"),
     ("Firma espectral de los tres LED a ≈ 9 mA (R = 330 Ω)", "Spectral signature of the three LEDs at ≈ 9 mA (R = 330 Ω)"),
@@ -31,8 +31,8 @@ ES_EN = [
     ("fotómetro a distancia d\n(ley inversa del cuadrado)", "photometer at distance d\n(inverse-square law)"),
     ("Esquemas ilustrativos, no a escala.", "Illustrative sketches, not to scale."),
     ("Referencias:", "References:"),
-    ("CCS200 + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro",
-     "CCS200 + CCSB1, no spectral correction · 5 V + series R · I measured with a multimeter"),
+    ("CCS200/M + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro",
+     "CCS200/M + CCSB1, no spectral correction · 5 V + series R · I measured with a multimeter"),
     (" · intensidad integrada ±60 nm del pico", " · ±60 nm integration"),
     ("Puntos medidos a ≈ 9 mA (R = 330 Ω)", "Points measured at ≈ 9 mA (R = 330 Ω)"),
     ("Marcador mayor = más corriente (≈ 2, 4,5, 9 y 20 mA). CIE 1931, sin corrección espectral.",

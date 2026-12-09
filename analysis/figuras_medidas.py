@@ -1,4 +1,4 @@
-"""Figuras y tabla de resultados a partir de las medidas reales (CCS200 + CCSB1, 8/12/2026)."""
+"""Figuras y tabla de resultados a partir de las medidas reales (CCS200/M + CCSB1, 8/12/2026)."""
 import sys, warnings, csv
 from pathlib import Path
 import numpy as np
@@ -71,7 +71,7 @@ with open(DIR_RESULTADOS / ("resultados_medidas.csv" if LANG == "es" else "/dev/
 def serie(k, campo):
     return [f[campo] for f in filas if f["led"] == LEDS[k][0]]
 
-NOTA = "CCS200 + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro"
+NOTA = "CCS200/M + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro"
 
 # F1: espectros normalizados a ~9 mA ---------------------------------------
 fig, ax = plt.subplots(figsize=(7.2, 3.8))

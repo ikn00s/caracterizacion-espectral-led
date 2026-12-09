@@ -31,7 +31,7 @@ RES = ["1k5", "680", "330", "150"]
 T_INT = {"R": 0.1, "Y": 0.1, "G": 0.4}
 filas = list(csv.DictReader(open(CSV), delimiter=";"))
 cmfs = colour.MSDS_CMFS["CIE 1931 2 Degree Standard Observer"]
-NOTA = "CCS200 + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro"
+NOTA = "CCS200/M + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro"
 
 
 def rd(f):
@@ -66,7 +66,7 @@ for ax, (k, (nom, col, mk, ls, ramp)) in zip(axs, LEDS.items()):
     ax.set_xlabel("Longitud de onda (nm)")
     ax.legend(frameon=False, fontsize=8, loc="upper left")
 axs[0].set_ylabel("Señal / tiempo de integración\n(fracción de escala por s)")
-fig.suptitle("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar; ○ = λp)", x=0.01, ha="left", color=INK, fontsize=11.5)
+fig.suptitle("Espectro de cada LED alimentado a cuatro corrientes distintas, con el fondo (DARK) ya restado. Los círculos marcan el pico λp.", x=0.01, ha="left", color=INK, fontsize=11.5)
 fig.text(0.01, 0.01, NOTA + " · rojo y amarillo 100 ms, verde 400 ms", fontsize=7, color=MUTED)
 fig.tight_layout(rect=(0, 0.04, 1, 0.95)); guardar(fig, FIG / "fig_m7_espectros_absolutos.png", facecolor="white"); plt.close(fig)
 
@@ -84,7 +84,7 @@ for a, t, yl in zip(axs, ("Desplazamiento del pico", "Anchura espectral", "Efici
     a.set_title(t, loc="left", color=INK, fontsize=11); a.set_ylabel(yl); a.set_xlabel("Corriente (mA)"); a.set_xlim(0, 22)
 axs[0].legend(frameon=False, fontsize=8.5)
 fig.text(0.01, 0.01, NOTA, fontsize=7, color=MUTED)
-fig.tight_layout(rect=(0, 0.04, 1, 1)); guardar(fig, FIG / "fig_m8_deriva_corriente_v2.png", facecolor="white"); plt.close(fig)
+fig.tight_layout(rect=(0, 0.04, 1, 1)); guardar(fig, FIG / "fig_m8_deriva_corriente.png", facecolor="white"); plt.close(fig)
 
 # 3) Señal radiométrica frente a ponderada con V(λ) a ≈ 20 mA ---------------------
 rad, lum = {}, {}
@@ -102,10 +102,10 @@ for i, k in enumerate(LEDS):
     ax.bar(i + wbar / 2 + 0.01, lum[k] / l0, wbar, color=col, edgecolor="white", linewidth=2)
     ax.text(i - wbar / 2 - 0.01, rad[k] / r0 + 0.02, f"{rad[k] / r0:.2f}", ha="center", fontsize=8.5, color=INK)
     ax.text(i + wbar / 2 + 0.01, lum[k] / l0 + 0.02, f"{lum[k] / l0:.2f}", ha="center", fontsize=8.5, color=INK)
-ax.set_xticks(x, [({"Rojo": "Red", "Amarillo": "Yellow", "Verde": "Green"}[LEDS[k][0]] if LANG == "en" else LEDS[k][0]) for k in LEDS]); ax.set_ylim(0, 1.18); ax.grid(axis="x", visible=False)
-ax.set_ylabel("Relativo al máximo")
+ax.set_xticks(x, [({"Rojo": "Red", "Amarillo": "Yellow", "Verde": "Green"}[LEDS[k][0]] if LANG == "en" else LEDS[k][0]) for k in LEDS]); ax.set_ylim(0, 1.32); ax.grid(axis="x", visible=False)
+ax.set_ylabel("Relativo al mayor de cada serie")
 from matplotlib.patches import Patch
-ax.legend(handles=[Patch(fc="#9aa0a6", alpha=0.45, label="Radiométrica (∫S dλ)"), Patch(fc="#4b5563", label="Ponderada con V(λ) (∫S·V dλ)")],
+ax.legend(handles=[Patch(fc="#9aa0a6", alpha=0.45, label="Energía emitida (∫S dλ)"), Patch(fc="#4b5563", label="Luz que percibe el ojo (∫S·V dλ)")],
           frameon=False, fontsize=8.5, loc="upper right")
 ax.set_title("A ≈ 20 mA: el rojo emite más energía, pero el amarillo se ve más", loc="left", color=INK, fontsize=11)
 ax.text(0, -0.17, NOTA.split(" · ")[0] + ": comparación entre LED orientativa", transform=ax.transAxes, fontsize=7, color=MUTED)

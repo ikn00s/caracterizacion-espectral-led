@@ -113,7 +113,7 @@ def respuesta_relativa(wl, halogeno, dark_halogeno=None, T=T_SLS201L,
 
 
 def suavizar(wl, y, ancho_nm=5.0):
-    """Media móvil de ancho aproximado `ancho_nm` (≈ 4 px/nm en el CCS200)."""
+    """Media móvil de ancho aproximado `ancho_nm` (≈ 4 px/nm en el CCS200/M)."""
     paso = np.median(np.diff(wl))
     n = max(1, int(round(ancho_nm / paso)))
     if n <= 1:
@@ -241,7 +241,7 @@ def generar_dataset_simulado(destino: str | Path, semilla=1):
     rng = np.random.default_rng(semilla)
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
-    wl = np.linspace(200, 1000, 3648)  # 3648 píxeles como el CCS200
+    wl = np.linspace(200, 1000, 3648)  # 3648 píxeles como el CCS200/M
     R = _respuesta_ccd_modelo(wl)
     dark = 0.004 + 0.0005 * rng.standard_normal(wl.size)
 

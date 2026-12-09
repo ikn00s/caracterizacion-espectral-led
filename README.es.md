@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](README.md)
 
-Cómo se caracteriza un LED (radiometría, fotometría, espacios de color, esfera integradora, goniofotómetro) y un **ejemplo práctico con la instrumentación disponible**: tres LED de 5 mm (rojo, amarillo y verde) sin datasheet, medidos con un espectrómetro **Thorlabs CCS200** y un **corrector de coseno CCSB1**, desde el espectro en bruto hasta el material, las coordenadas de color CIE 1931 y su deriva con la corriente.
+Cómo se caracteriza un LED (radiometría, fotometría, espacios de color, esfera integradora, goniofotómetro) y un **ejemplo práctico con la instrumentación disponible**: tres LED de 5 mm (rojo, amarillo y verde) sin datasheet, medidos con un espectrómetro **Thorlabs CCS200/M** y un **corrector de coseno CCSB1**, desde el espectro en bruto hasta el material, las coordenadas de color CIE 1931 y su deriva con la corriente.
 
 El repositorio incluye los espectros medidos (archivos `.spf2` de ThorSpectra), el notebook de procesado, las figuras, el vídeo de la medida y la presentación y la memoria (en castellano y en inglés).
 
@@ -10,7 +10,7 @@ El repositorio incluye los espectros medidos (archivos `.spf2` de ThorSpectra), 
 
 | Documento | Castellano | English |
 |---|---|---|
-| Presentación (14 diapositivas) | [Presentacion_Caracterizacion_LED_ES.pdf](docs/Presentacion_Caracterizacion_LED_ES.pdf) | [Presentation_LED_Characterisation_EN.pdf](docs/Presentation_LED_Characterisation_EN.pdf) |
+| Presentación (15 diapositivas) | [Presentacion_Caracterizacion_LED_ES.pdf](docs/Presentacion_Caracterizacion_LED_ES.pdf) | [Presentation_LED_Characterisation_EN.pdf](docs/Presentation_LED_Characterisation_EN.pdf) |
 | Memoria (3 páginas) | [Memoria_Caracterizacion_LED_ES.pdf](docs/Memoria_Caracterizacion_LED_ES.pdf) | [Report_LED_Characterisation_EN.pdf](docs/Report_LED_Characterisation_EN.pdf) |
 | Vídeo de la medida (88 s, rótulos en castellano) | [Caracterizacion_espectral_LED_Sanchis.mp4](video/Caracterizacion_espectral_LED_Sanchis.mp4) | — |
 
@@ -20,18 +20,20 @@ El repositorio incluye los espectros medidos (archivos `.spf2` de ThorSpectra), 
 data/spf2/   {R,Y,G}{1k5,680,330,150}_{dark,raw,md}.spf2   Espectros de ThorSpectra (md = bruto − DARK)
 analysis/    procesado_medidas_reales.ipynb                 Notebook de procesado (lectura, control de calidad, métricas, figuras)
              led_spectral.py                                Métricas espectrales y colorimétricas (λp, FWHM, x, y, λd, pureza)
-             figuras_medidas.py, figuras_v2.py, figuras_v2b.py   Scripts de las figuras y de la tabla de resultados
+             figuras_medidas.py                             Tabla de resultados y figuras de las medidas
+             figuras_teoria.py, figuras_resultados.py       Figuras de teoría (V(λ), CMF, CIE, laboratorio) y de resultados
+             fig_esquema_montaje.py, fig_informe_cie_fot.py Esquema del montaje y figura combinada de la memoria
              traduccion_figuras.py                          Versión inglesa de las figuras (FIG_LANG=en)
 results/     resultados_medidas.csv                         Métricas de cada LED y corriente
-figures/     *.png (castellano), *_en.png (inglés), fotogramas del vídeo
+figures/     *.png (castellano), *_en.png (inglés), fotos del montaje
 docs/        Presentación y memoria en PDF
 video/       Vídeo editado de la medida
 ```
 
 ## Montaje y método
 
-- **Espectrómetro:** Thorlabs CCS200 (200–1000 nm) con el corrector de coseno CCSB1 roscado en la entrada (sin fibra). LED de estado tapado y paño negro sobre el montaje.
-- **Alimentación:** 5 V con resistencias en serie del 1 % (1,5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4,5, 9 y 20 mA, medidos con multímetro.
+- **Espectrómetro:** Thorlabs CCS200/M (200–1000 nm) con el corrector de coseno CCSB1 roscado en la entrada (sin fibra), controlado con ThorSpectra. Da la distribución espectral relativa, sin calibración radiométrica absoluta. LED de estado tapado; montaje dentro de una caja negra cubierta con una toalla.
+- **Alimentación:** 5 V con una fuente Long Wei TPR3005-2D y resistencias en serie del 1 % (1,5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4,5, 9 y 20 mA, medidos con multímetro.
 - **Adquisición:** 100 ms × 100 promedios (verde: 400 ms), pico por debajo del 80 % del fondo de escala. Para cada LED: ajuste con la corriente máxima, DARK con el LED apagado, cuatro corrientes de menor a mayor y resta bruto − DARK.
 - **Vf:** prueba de diodos del multímetro (≈ 1 mA).
 
@@ -41,7 +43,9 @@ video/       Vídeo editado de la medida
 pip install numpy matplotlib pandas colour-science jupyter
 cd analysis
 jupyter nbconvert --to notebook --execute procesado_medidas_reales.ipynb   # figuras en castellano y tabla de resultados
-FIG_LANG=en python figuras_medidas.py && FIG_LANG=en python figuras_v2.py   # figuras en inglés
+python figuras_teoria.py && python figuras_resultados.py && python fig_esquema_montaje.py
+for s in figuras_medidas figuras_teoria figuras_resultados; do FIG_LANG=en python $s.py; done   # figuras en inglés
+python fig_informe_cie_fot.py   # figura combinada de la memoria (ES y EN)
 ```
 
 El formato `.spf2` se lee directamente: 3648 longitudes de onda (float32, desplazamiento 6132 bytes) y 3648 amplitudes (float32, desplazamiento 20724 bytes).
@@ -64,12 +68,7 @@ Todas las métricas están en [results/resultados_medidas.csv](results/resultado
 
 ## Limitaciones
 
-Sin esfera integradora ni patrón no hay valores absolutos (lm, cd); sin calibración espectral los espectros no están corregidos (la corrección de amplitud de fábrica del CCS200 no es válida con el CCSB1); la medida en continua calienta la unión. Las intensidades solo son comparables dentro de la serie de cada LED.
-
-## Versiones
-
-- **v2** (`main` y rama [`v2`](../../tree/v2)): espectros sin normalizar a las cuatro corrientes, deriva con la corriente (pico, FWHM, eficiencia, estimación de la temperatura de unión) y comparación radiométrica frente a fotométrica.
-- **v1** (rama [`v1`](../../tree/v1)): primera versión.
+Sin esfera integradora ni patrón no hay valores absolutos (lm, cd); sin calibración espectral los espectros no están corregidos (la corrección de amplitud de fábrica del CCS200/M no es válida con el CCSB1); la medida en continua calienta la unión. Las intensidades solo son comparables dentro de la serie de cada LED.
 
 ## Contexto
 
@@ -81,8 +80,9 @@ Trabajo de la asignatura Dispositivos Electrónicos y Fotónicos (68461) del Má
 
 - **Código** (scripts de Python y notebook): [Apache 2.0](LICENSE). Conserva el archivo [NOTICE](NOTICE) en cualquier redistribución.
 - **Documentación, figuras, datos y vídeo** (`docs/`, `figures/`, `data/`, `results/`, `video/`): [CC BY 4.0](LICENSE-docs).
+- **Excepción:** `figures/foto_esfera_integradora_commons.png` (esfera integradora comercial) es de Electro Optical Industries, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), vía Wikimedia Commons.
 
-Thorlabs, CCS200, CCSB1 y ThorSpectra son marcas de Thorlabs, Inc.
+Thorlabs, CCS200/M, CCSB1 y ThorSpectra son marcas de Thorlabs, Inc.
 
 ## Cómo citar
 
