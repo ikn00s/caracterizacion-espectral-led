@@ -50,15 +50,17 @@ python fig_informe_cie_fot.py   # figura combinada de la memoria (ES y EN)
 
 El formato `.spf2` se lee directamente: 3648 longitudes de onda (float32, desplazamiento 6132 bytes) y 3648 amplitudes (float32, desplazamiento 20724 bytes).
 
-## Resultados (≈ 9 mA, R = 330 Ω)
+## Resultados
 
-| LED | λp (nm) | FWHM (nm) | λd (nm) | (x, y) | hν (eV) | Vf (V) | Δ(x, y) de 2 a 20 mA |
+| LED | λp 2 / 20 mA (nm) | FWHM 2 / 20 mA (nm) | λd (nm) | (x, y) | Δ(x, y) | Vf (V) | hν (eV) |
 |---|---|---|---|---|---|---|---|
-| Rojo | 633,1 | 16,1 | 623,7 | (0,699; 0,301) | 1,96 | 1,76 | 0,002 |
-| Amarillo | 587,9 | 14,1 | 585,5 | (0,548; 0,451) | 2,11 | 1,86 | 0,018 |
-| Verde | 573,8 | 13,6 | 571,8 | (0,457; 0,542) | 2,16 | 1,85 | 0,025 |
+| Rojo | 631,5 / 636,1 | 12,9 / 18,5 | 623,7 | (0,699; 0,301) | 0,002 | 1,76 | 1,96 |
+| Amarillo | 586,8 / 589,3 | 13,1 / 14,9 | 585,5 | (0,548; 0,451) | 0,018 | 1,86 | 2,11 |
+| Verde | 572,7 / 575,0 | 12,5 / 14,7 | 571,8 | (0,457; 0,542) | 0,025 | 1,85 | 2,16 |
 
-- **Material:** espectros estrechos y Vf < 2 V → los tres LED son de AlGaInP. El verde (572 nm) no es un verde de semáforo (≈ 505 nm).
+λd, (x, y) y hν a ≈ 9 mA; Δ(x, y) entre 2 y 20 mA; Vf a ≈ 1 mA. Espectros sin corrección espectral (igual que la tabla 1 de la memoria).
+
+- **Material:** espectros estrechos y Vf < 2 V → los tres LED son de AlGaInP. El verde (573 nm) no es un verde de semáforo (≈ 505 nm).
 - **Corriente y color:** el rojo es el que más desplaza su pico (4,7 nm), pero casi no cambia de color, mientras que el amarillo y el verde se mueven unas diez veces más en (x, y): consecuencia de la no uniformidad del espacio CIE 1931.
 - **Corriente:** de 2 a 20 mA la señal integrada crece entre 8 y 12 veces, el pico se desplaza 2,3–4,7 nm hacia el rojo y la FWHM aumenta; si todo el desplazamiento fuera térmico, la unión se calentaría unos 15–45 K.
 - **Eficiencia:** sube a baja corriente y cae al calentarse la unión, más en el amarillo (−24 %) y el verde (−22 %) que en el rojo.

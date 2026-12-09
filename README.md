@@ -52,15 +52,17 @@ python fig_informe_cie_fot.py   # combined report figure (ES and EN)
 
 The `.spf2` format is read directly: 3648 wavelengths (float32, offset 6132 bytes) and 3648 amplitudes (float32, offset 20724 bytes).
 
-## Results (≈ 9 mA, R = 330 Ω)
+## Results
 
-| LED | λp (nm) | FWHM (nm) | λd (nm) | (x, y) | hν (eV) | Vf (V) | Δ(x, y) from 2 to 20 mA |
+| LED | λp 2 / 20 mA (nm) | FWHM 2 / 20 mA (nm) | λd (nm) | (x, y) | Δ(x, y) | Vf (V) | hν (eV) |
 |---|---|---|---|---|---|---|---|
-| Red | 633.1 | 16.1 | 623.7 | (0.699, 0.301) | 1.96 | 1.76 | 0.002 |
-| Yellow | 587.9 | 14.1 | 585.5 | (0.548, 0.451) | 2.11 | 1.86 | 0.018 |
-| Green | 573.8 | 13.6 | 571.8 | (0.457, 0.542) | 2.16 | 1.85 | 0.025 |
+| Red | 631.5 / 636.1 | 12.9 / 18.5 | 623.7 | (0.699, 0.301) | 0.002 | 1.76 | 1.96 |
+| Yellow | 586.8 / 589.3 | 13.1 / 14.9 | 585.5 | (0.548, 0.451) | 0.018 | 1.86 | 2.11 |
+| Green | 572.7 / 575.0 | 12.5 / 14.7 | 571.8 | (0.457, 0.542) | 0.025 | 1.85 | 2.16 |
 
-- **Material:** narrow spectra and Vf < 2 V → the three LEDs are AlGaInP. The green (572 nm) is not a traffic-signal green (≈ 505 nm).
+λd, (x, y) and hν at ≈ 9 mA; Δ(x, y) between 2 and 20 mA; Vf at ≈ 1 mA. Spectra without spectral correction (same as Table 1 of the report).
+
+- **Material:** narrow spectra and Vf < 2 V → the three LEDs are AlGaInP. The green (573 nm) is not a traffic-signal green (≈ 505 nm).
 - **Current and colour:** the red shifts its peak the most (4.7 nm) but barely changes colour, while the yellow and green move about ten times more in (x, y): a consequence of the non-uniformity of the CIE 1931 space.
 - **Current:** from 2 to 20 mA the integrated signal grows 8–12 times, the peak red-shifts 2.3–4.7 nm and the FWHM grows; if the whole shift were thermal, the junction would heat up by about 15–45 K.
 - **Efficiency:** it rises at low current and drops as the junction heats up, more for the yellow (−24 %) and green (−22 %) than for the red.
