@@ -49,16 +49,24 @@ fig, axs = plt.subplots(1, 3, figsize=(10.5, 3.6), sharey=True)
 ventanas = {"R": (595, 670), "Y": (550, 625), "G": (535, 610)}
 for ax, (k, (nom, col, mk, ls, ramp)) in zip(axs, LEDS.items()):
     Is = serie(k, "I_mA")
-    for c, r, I in zip(ramp, RES, Is):
+    picos = []
+    lps = serie(k, "lambda_p_nm")
+    for c, r, I, lp in zip(ramp, RES, Is, lps):
         wl, s = rd(DATOS / f"{k}{r}_md.spf2")
         sm = L.suavizar(wl, s, 1.0) / T_INT[k]
         sel = (wl > ventanas[k][0]) & (wl < ventanas[k][1])
         ax.plot(wl[sel], sm[sel], color=c, lw=1.8, label=f"{I:.1f} mA")
+        picos.append((lp, float(np.interp(lp, wl, sm))))
+    px, py = zip(*picos)
+    ax.plot(px, py, ls="--", lw=1.2, color=INK, zorder=4)
+    ax.plot(px, py, "o", ms=5, mfc="white", mec=INK, mew=1.3, zorder=5)
+    ax.annotate(f"λp: {px[0]:.1f} → {px[-1]:.1f} nm", (px[-1], py[-1]), xytext=(8, -2), textcoords="offset points",
+                fontsize=8.5, color=INK, va="center")
     ax.set_xlim(*ventanas[k]); ax.set_title(nom, loc="left", color=INK, fontsize=11)
     ax.set_xlabel("Longitud de onda (nm)")
-    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
 axs[0].set_ylabel("Señal / tiempo de integración\n(fracción de escala por s)")
-fig.suptitle("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar)", x=0.01, ha="left", color=INK, fontsize=11.5)
+fig.suptitle("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar; ○ = λp)", x=0.01, ha="left", color=INK, fontsize=11.5)
 fig.text(0.01, 0.01, NOTA + " · rojo y amarillo 100 ms, verde 400 ms", fontsize=7, color=MUTED)
 fig.tight_layout(rect=(0, 0.04, 1, 0.95)); guardar(fig, FIG / "fig_m7_espectros_absolutos.png", facecolor="white"); plt.close(fig)
 

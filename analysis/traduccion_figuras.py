@@ -5,6 +5,7 @@ import matplotlib.text as mtext
 
 LANG = os.environ.get("FIG_LANG", "es")
 ES_EN = [
+    ("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar; ○ = λp)", "Spectra measured at the four currents (raw − DARK, not normalised; ○ = λp)"),
     ("Espectros medidos a las cuatro corrientes (bruto − DARK, sin normalizar)", "Spectra measured at the four currents (raw − DARK, not normalised)"),
     ("Señal / tiempo de integración\n(fracción de escala por s)", "Signal / integration time\n(fraction of full scale per s)"),
     (" · rojo y amarillo 100 ms, verde 400 ms", " · red and yellow 100 ms, green 400 ms"),
