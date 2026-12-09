@@ -31,7 +31,7 @@ video/       Vídeo editado de la medida
 ## Montaje y método
 
 - **Espectrómetro:** Thorlabs CCS200 (200–1000 nm) con el corrector de coseno CCSB1 roscado en la entrada (sin fibra). LED de estado tapado y paño negro sobre el montaje.
-- **Alimentación:** 5,03 V con resistencias en serie del 1 % (1,5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4,5, 9 y 20 mA, medidos con multímetro.
+- **Alimentación:** 5 V con resistencias en serie del 1 % (1,5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4,5, 9 y 20 mA, medidos con multímetro.
 - **Adquisición:** 100 ms × 100 promedios (verde: 400 ms), pico por debajo del 80 % del fondo de escala. Para cada LED: ajuste con la corriente máxima, DARK con el LED apagado, cuatro corrientes de menor a mayor y resta bruto − DARK.
 - **Vf:** prueba de diodos del multímetro (≈ 1 mA).
 

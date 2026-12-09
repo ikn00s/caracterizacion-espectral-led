@@ -31,7 +31,7 @@ RES = ["1k5", "680", "330", "150"]
 T_INT = {"R": 0.1, "Y": 0.1, "G": 0.4}
 filas = list(csv.DictReader(open(CSV), delimiter=";"))
 cmfs = colour.MSDS_CMFS["CIE 1931 2 Degree Standard Observer"]
-NOTA = "CCS200 + CCSB1, sin corrección espectral · 5,03 V + R serie · I medida con multímetro"
+NOTA = "CCS200 + CCSB1, sin corrección espectral · 5 V + R serie · I medida con multímetro"
 
 
 def rd(f):

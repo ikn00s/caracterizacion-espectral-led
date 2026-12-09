@@ -33,7 +33,7 @@ File, variable and column names are in Spanish (`resultados_medidas.csv`, `lambd
 ## Set-up and method
 
 - **Spectrometer:** Thorlabs CCS200 (200–1000 nm) with the CCSB1 cosine corrector screwed onto the input (no fibre). Status LED covered, black cloth over the set-up.
-- **Drive:** 5.03 V with 1 % series resistors (1.5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4.5, 9 and 20 mA, measured with a multimeter.
+- **Drive:** 5 V with 1 % series resistors (1.5 kΩ, 680 Ω, 330 Ω, 150 Ω) → ≈ 2, 4.5, 9 and 20 mA, measured with a multimeter.
 - **Acquisition:** 100 ms × 100 averages (green: 400 ms), peak below 80 % of full scale. For each LED: adjustment at the highest current, DARK with the LED off, four currents from lowest to highest, raw − DARK subtraction.
 - **Vf:** multimeter diode test (≈ 1 mA).
 
